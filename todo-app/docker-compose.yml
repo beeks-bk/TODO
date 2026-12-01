@@ -1,40 +1,26 @@
 services:
   mongodb:
     image: mongo:7.0
-    container_name: todo-mongodb
-    restart: always
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
     volumes:
       - mongo-data:/data/db
-    networks:
-      - todo-network
 
   backend:
     build: ./backend
-    container_name: todo-backend
     restart: always
     environment:
       MONGO_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongodb:27017/tododb?authSource=admin
     depends_on:
       - mongodb
-    networks:
-      - todo-network
 
   frontend:
     build: ./frontend
-    container_name: todo-frontend
-    restart: always
     ports:
       - "80:80"
     depends_on:
       - backend
-    networks:
-      - todo-network
 
 volumes:
   mongo-data:
-
-networks:
-  todo-network:

@@ -30,7 +30,8 @@ Browser --port 80--> frontend (Nginx + React)
 ```
 
 - Only the **frontend** has a `ports:` entry, so only port 80 is open to the outside.
-- **backend** and **mongodb** are only reachable inside the Docker network `todo-network`.
+- **backend** and **mongodb** are only reachable inside the network Docker Compose
+  creates automatically for the project.
 - Containers find each other by service name: Nginx uses `http://backend:5000`,
   the backend uses `mongodb://...@mongodb:27017`.
 - The volume `mongo-data` keeps the tasks when containers are stopped or removed.
@@ -117,7 +118,7 @@ docker compose logs backend       # backend logs
 docker compose logs -f            # follow all logs
 docker compose restart backend    # restart one service
 docker compose down               # stop everything (data is kept)
-docker exec -it todo-mongodb mongosh -u admin -p   # open the database
+docker compose exec mongodb mongosh -u admin -p   # open the database
 ```
 
 Inside `mongosh`:
