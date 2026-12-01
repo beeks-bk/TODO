@@ -1,20 +1,21 @@
 # Docker Guide
 
-These are the Docker files for the `todo-app`. Write them (or copy them)
-into the app folder like this:
+The Docker files live inside the `todo-app` folder, next to the source code:
 
 ```
 todo-app/
-├── docker-compose.yml      <- docker-compose.yml
-├── .env                    <- copy of .env.example (set your password)
+├── docker-compose.yml      runs frontend, backend and MongoDB
+├── .env.example            copy to .env and set your password
 ├── backend/
-│   ├── Dockerfile          <- backend/Dockerfile
-│   └── .dockerignore       <- backend/.dockerignore
+│   ├── Dockerfile
+│   └── .dockerignore
 └── frontend/
-    ├── Dockerfile          <- frontend/Dockerfile
-    ├── nginx.conf          <- frontend/nginx.conf
-    └── .dockerignore       <- frontend/.dockerignore
+    ├── Dockerfile
+    ├── nginx.conf
+    └── .dockerignore
 ```
+
+Run every `docker compose` command from inside `todo-app/`.
 
 ## How it works
 
@@ -65,16 +66,19 @@ docker compose version
 
 Either with git:
 ```bash
-git clone <your-repo-url> todo-app
+git clone https://github.com/beeks-bk/TODO.git
+cd TODO/todo-app
 ```
 or from your PC:
 ```bash
 scp -i your-key.pem -r todo-app ubuntu@<EC2-PUBLIC-IP>:~/
+ssh -i your-key.pem ubuntu@<EC2-PUBLIC-IP>
+cd ~/todo-app
 ```
 
-**5. Add the Docker files** (as shown at the top of this guide), then create `.env`:
+**5. Create the `.env` file** (inside `todo-app`, next to `docker-compose.yml`):
 ```bash
-cd ~/todo-app
+cp .env.example .env
 nano .env
 ```
 Put this inside (choose your own password, letters and numbers only), then save with `Ctrl+O`, `Enter`, `Ctrl+X`:

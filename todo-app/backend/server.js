@@ -1,6 +1,5 @@
 // Starts the Express server and connects it to MongoDB.
 
-require('dns').setServers(['8.8.8.8', '8.8.4.4']);
 require('dotenv').config();
 
 const express = require('express');

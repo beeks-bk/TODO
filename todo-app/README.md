@@ -14,7 +14,11 @@ A simple to-do list app built with **MongoDB, Express, React and Node.js**.
 
 ```
 todo-app/
+├── docker-compose.yml               runs frontend + backend + MongoDB
+├── DOCKER_GUIDE.md                  Docker and EC2 instructions
+├── .env.example                     MongoDB user/password for Docker
 ├── backend/                         Node.js + Express API
+│   ├── Dockerfile                   backend image
 │   ├── server.js                    starts the server
 │   ├── config/db.js                 connects to MongoDB
 │   ├── models/Task.js               what a task looks like
@@ -22,6 +26,8 @@ todo-app/
 │   ├── routes/taskRoutes.js         API URLs
 │   └── package.json
 └── frontend/                        React app
+    ├── Dockerfile                   builds React, serves it with Nginx
+    ├── nginx.conf                   Nginx settings (proxies /api to backend)
     ├── index.html
     ├── vite.config.js
     ├── package.json
@@ -65,5 +71,5 @@ Open http://localhost:5173
 
 ## Run with Docker
 
-See the `docker-files` folder for the Dockerfiles, `docker-compose.yml`
-and step-by-step instructions.
+The Dockerfiles and `docker-compose.yml` are in this folder. See
+`DOCKER_GUIDE.md` for step-by-step instructions (including EC2).
