@@ -1,5 +1,4 @@
 // The code that runs for each API request.
-require('dns').setServers(['8.8.8.8', '8.8.4.4']);
 const Task = require('../models/Task');
 
 // GET /api/tasks - get all tasks, newest first

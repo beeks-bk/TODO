@@ -36,17 +36,17 @@ Open http://localhost:5173. The API health endpoint is available at http://local
 
 ## Run with Docker
 
-The Docker backend container starts both Express and MongoDB. MongoDB listens only on
-container-local loopback, and its data is kept in the `mongo-data` Docker volume.
+Docker Compose runs three containers: `mongodb`, `backend` and `frontend` (Nginx).
+MongoDB keeps its data in the named volume `mongo-data`, and only port 80 is open.
 
 ```bash
 cp .env.example .env
-# Edit .env and replace JWT_SECRET with a private random value.
-docker compose up --build
+# Edit .env: set MONGO_PASSWORD and replace JWT_SECRET with a private random value.
+docker compose up -d --build
 ```
 
-Open http://localhost. The backend API is also available at http://localhost:5000.
-Use `docker compose down` to stop the app; the database volume is preserved.
+Open http://localhost. Use `docker compose down` to stop the app; the database
+volume is preserved. (`docker compose down -v` also deletes the data.)
 
 ## API overview
 
