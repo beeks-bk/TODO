@@ -1,0 +1,31 @@
+services:
+  backend:
+    build: ./backend
+    container_name: todo-backend
+    restart: unless-stopped
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://127.0.0.1:27017/tododb
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the .env file}
+    ports:
+      - "5000:5000"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    container_name: todo-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

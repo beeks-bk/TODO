@@ -1,69 +1,66 @@
-# MERN To-Do List
+# Team Task Manager
 
-A simple to-do list app built with **MongoDB, Express, React and Node.js**.
+A beginner-friendly team task manager built with MongoDB, Express 5, React, and Node.js.
 
 ## Features
 
-- Add, edit and delete tasks
-- Mark a task as completed or pending
-- Filter: All / Pending / Completed
-- Shows total, completed and pending counts
-- Tasks are saved in MongoDB
+- Register and log in with a signed JWT. Passwords are hashed with bcryptjs.
+- Create teams, invite existing accounts by email, and view your teams.
+- Create projects for a team and tasks for a project.
+- Assign tasks to team members, set a due date, and move tasks between To do, In progress, and Done.
+- Add and view comments on tasks.
+- Team membership is checked before project, task, and comment data is read or changed.
 
-## Folder structure
+## Run locally
 
-```
-todo-app/
-├── backend/                         Node.js + Express API
-│   ├── server.js                    starts the server
-│   ├── config/db.js                 connects to MongoDB
-│   ├── models/Task.js               what a task looks like
-│   ├── controllers/taskController.js  add / get / edit / delete code
-│   ├── routes/taskRoutes.js         API URLs
-│   └── package.json
-└── frontend/                        React app
-    ├── index.html
-    ├── vite.config.js
-    ├── package.json
-    └── src/
-        ├── main.jsx                 starts React
-        ├── App.jsx                  main page
-        ├── api.js                   calls the backend
-        ├── index.css                styles
-        └── components/
-            ├── TaskForm.jsx         add-task form
-            └── TaskItem.jsx         one task (tick / edit / delete)
-```
+You need Node.js 18+ and MongoDB running locally or a MongoDB connection string.
 
-## API
+1. Copy `backend/.env.example` to `backend/.env` and set `MONGO_URI` and a long, private `JWT_SECRET`.
+2. In one terminal, run the backend:
 
-| Method | URL              | What it does            |
-|--------|------------------|-------------------------|
-| GET    | /api/tasks       | get all tasks           |
-| POST   | /api/tasks       | add a task              |
-| PUT    | /api/tasks/:id   | edit / complete a task  |
-| DELETE | /api/tasks/:id   | delete a task           |
+   ```bash
+   cd backend
+   npm install
+   npm start
+   ```
 
-## Run without Docker (for development)
+3. In another terminal, run the frontend:
 
-You need Node.js 18+ and a MongoDB running on `localhost:27017`.
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
 
-```bash
-# Terminal 1 - backend
-cd backend
-cp .env.example .env
-npm install
-npm start
-
-# Terminal 2 - frontend
-cd frontend
-npm install
-npm run dev
-```
-
-Open http://localhost:5173
+Open http://localhost:5173. The API health endpoint is available at http://localhost:5000/health.
 
 ## Run with Docker
 
-See the `docker-files` folder for the Dockerfiles, `docker-compose.yml`
-and step-by-step instructions.
+The Docker backend container starts both Express and MongoDB. MongoDB listens only on
+container-local loopback, and its data is kept in the `mongo-data` Docker volume.
+
+```bash
+cp .env.example .env
+# Edit .env and replace JWT_SECRET with a private random value.
+docker compose up --build
+```
+
+Open http://localhost. The backend API is also available at http://localhost:5000.
+Use `docker compose down` to stop the app; the database volume is preserved.
+
+## API overview
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Create an account |
+| POST | `/api/auth/login` | Log in and receive a JWT |
+| GET | `/api/teams` | List your teams |
+| POST | `/api/teams` | Create a team |
+| POST | `/api/teams/:teamId/members` | Add a member by email |
+| GET / POST | `/api/teams/:teamId/projects` | List or create team projects |
+| GET / POST | `/api/projects/:projectId/tasks` | List or create project tasks |
+| PUT / DELETE | `/api/tasks/:taskId` | Update or delete a task |
+| GET / POST | `/api/tasks/:taskId/comments` | List or add task comments |
+| GET | `/health` | Check server health |
+
+Send `Authorization: Bearer <token>` with protected API requests. A person must register before they can be invited to a team.
